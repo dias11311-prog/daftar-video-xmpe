@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Daftar video XMPE</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Daftar video edukasi, home tour dan beauty: mana yang sudah dan belum diupload.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101426);--ink:light-dark(#151a33,#f1f3fb);--soft:light-dark(#5a607a,#b0b6cf);--line:light-dark(#d9dce8,#323958);--card:light-dark(#fff,#1a2039);--blue:#2456b0;--red:#c42c42;--bluetext:light-dark(#2456b0,#9dbcff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,main{padding-inline:max(5vw,16px)}
+header{background:var(--blue);color:#fff;padding-block:28px 32px}
+header>*,main>*{max-width:960px;margin-inline:auto}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.05;font-weight:800;margin-block:0 6px}
+#count{margin-block:0 12px}
+.sync{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:20px}
+#sync{background:#fff;color:#1c4690;border:0;font-weight:800;padding:0 18px}#sync:disabled{opacity:.7;cursor:progress}
+#sm{margin:0;flex:1 1 240px}
+button,input,a.btn{font:inherit;min-height:44px;border-radius:8px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+#setup{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,4vw,28px);margin-bottom:20px}
+#setup h2{margin:0 0 8px;font-size:22px}#setup ol{padding-left:22px;margin-block:0 12px}#setup li{display:list-item;border:0;padding:4px 0}#setup li b{display:inline;font-size:inherit}
+#setup a{color:var(--bluetext);font-weight:600}#copy{background:var(--blue);color:#fff;border:0;padding:0 16px;font-weight:600;margin-block:4px}
+#kode{width:100%;height:160px;font:13px/1.4 monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+#ask{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,4vw,32px);min-height:250px}
+#ask p{margin:0;color:var(--soft)}
+#ask h2{font-size:clamp(24px,5vw,36px);line-height:1.1;margin:8px 0;overflow-wrap:anywhere}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:20px 12px}
+.big button{min-height:64px;border:0;color:#fff;font-weight:800;font-size:18px}
+#yes{background:var(--blue)}#no{background:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:4px 18px}
+.text{background:none;border:0;padding:0;color:var(--bluetext);text-decoration:underline;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.text:disabled{opacity:.45;cursor:default}
+main{padding-block:24px 64px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{border:1px solid var(--line);background:none;color:var(--ink);padding:0 14px}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px}
+h3{font-size:22px;margin-block:32px 4px}
+ul{list-style:none;padding:0;margin-block:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 20px;align-items:center;border-top:1px solid var(--line);padding-block:12px}
+li b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+li small{font-size:14px;color:var(--soft)}
+.links{display:flex;gap:16px}
+.seg{display:flex}
+.seg button{width:82px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600}
+.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.seg .y[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.seg .n[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+#msg{margin-block:12px 0;font-weight:600}#msg:empty{display:none}
+@media(max-width:640px){li{grid-template-columns:minmax(0,1fr) auto}li>div:first-child{grid-column:1/-1}}
+</style></head><body>
+<header>
+<h1>Daftar video XMPE</h1>
+<p id="count" role="status">Memuat daftar video…</p>
+<div class="sync"><button id="sync">Cek video baru di Drive</button><p id="sm" role="status"></p></div>
+<section id="setup" hidden aria-label="Sambungkan Google Drive">
+<h2>Sambungkan Google Drive, cukup sekali</h2>
+<ol>
+<li><button id="copy">Salin kode</button> <span id="cs" role="status"></span><textarea id="kode" readonly hidden aria-label="Kode skrip"></textarea></li>
+<li>Buka <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">Google Apps Script</a> dengan akun Google yang punya folder videonya. Hapus isi editornya, tempel kode, lalu simpan.</li>
+<li>Di baris atas editor pilih fungsi <b>izinkan</b>, klik <b>Run</b> (Jalankan), lalu izinkan aksesnya.</li>
+<li>Klik <b>Deploy</b>, <b>New deployment</b>, pilih jenis <b>Web app</b>. Isi Execute as: <b>Me</b>, Who has access: <b>Anyone</b>. Klik <b>Deploy</b>.</li>
+<li>Buka link <b>Web app</b> yang muncul, lalu klik <b>Sambungkan ke website</b>.</li>
+</ol>
+<p>Jangan bagikan link Web app itu: siapa pun yang punya bisa mengubah status video.</p>
+</section>
+<section id="ask" aria-label="Pertanyaan">
+<div id="qa" hidden>
+<p id="cat"></p><h2 id="ttl"></h2><p id="meta"></p>
+<div class="big"><button id="yes">Sudah diupload</button><button id="no">Belum</button></div>
+</div>
+<div id="done"><h2 id="dt">Sebentar…</h2><p id="dp"></p></div>
+<div class="row"><a class="text" id="see" target="_blank" rel="noopener" hidden>Lihat videonya dulu</a><button class="text" id="skip" hidden>Lewati</button><button class="text" id="undo" disabled>Batalkan jawaban terakhir</button></div>
+</section>
+</header>
+<main>
+<div class="chips" id="fs" role="group" aria-label="Saring status"></div>
+<div class="chips" id="fk" role="group" aria-label="Saring jenis"></div>
+<input id="q" type="search" placeholder="Cari judul video" aria-label="Cari judul video">
+<p id="msg" role="alert"></p>
+<section id="s-edukasi"><h3>Edukasi</h3><ul id="edukasi"></ul></section>
+<section id="s-hometour"><h3>Home tour dan beauty</h3><ul id="hometour"></ul></section>
+<p id="none" hidden>Tidak ada video di pilihan ini.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KAT={edukasi:'Edukasi',hometour:'Home tour dan beauty'};
+const FS={semua:'Semua',belum:'Belum diupload',sudah:'Sudah diupload',tanya:'Belum dijawab'},FK={semua:'Semua jenis',edukasi:'Edukasi',hometour:'Home tour dan beauty'};
+let syncing=false,items=[],fs='semua',fk='semua',loaded=false;
+const rows=new Map(),skipped=new Set(),undo=[],busy=new Set();
+const st=v=>v.status==='sudah'||v.status==='belum'?v.status:'tanya';
+const okId=s=>/^[\w-]+$/.test(s||'');
+const view=v=>!okId(v.driveId)?'':v.kosong?'https://drive.google.com/drive/folders/'+v.driveId:'https://drive.google.com/file/d/'+v.driveId+'/view';
+const date=s=>{const[a,b,c]=String(s||'').split('-').map(Number);return a?new Date(a,b-1,c).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):''};
+const meta=v=>v.kosong?'Videonya belum ada di folder Drive':['Masuk Drive '+date(v.tanggal),v.mb?v.mb+' MB':'',v.catatan||''].filter(Boolean).join(' · ');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+async function save(v,status,isUndo){
+  if(busy.has(v.id))return;
+  busy.add(v.id);const old=v.status??'';v.status=status;$('msg').textContent='';
+  if(!isUndo)undo.push([v.id,old]);
+  draw();
+  try{await simpanStatus(v.id,status)}
+  catch(e){v.status=old;if(!isUndo){const i=undo.findLastIndex(u=>u[0]===v.id);if(i>=0)undo.splice(i,1)}$('msg').textContent='Jawaban untuk "'+v.judul+'" belum tersimpan. Cek internet, lalu coba lagi.'}
+  busy.delete(v.id);draw();
+}
+function row(v){
+  const li=el('li'),a=el('div'),t=el('b'),m=el('small');a.append(t,m);
+  const l=el('div','links');
+  const mk=(x,h)=>{const n=el('a','text',x);n.href=h;n.target='_blank';n.rel='noopener';l.append(n)};
+  const u=view(v);
+  if(u){mk(v.kosong?'Buka folder':'Lihat',u);if(!v.kosong)mk('Download','https://drive.google.com/uc?export=download&id='+v.driveId)}
+  const s=el('div','seg');s.setAttribute('role','group');s.setAttribute('aria-label','Status '+v.judul);
+  const y=el('button','y','Sudah'),n=el('button','n','Belum');s.append(y,n);
+  y.onclick=()=>{const c=items.find(i=>i.id===v.id);if(c)save(c,st(c)==='sudah'?'':'sudah')};
+  n.onclick=()=>{const c=items.find(i=>i.id===v.id);if(c)save(c,st(c)==='belum'?'':'belum')};
+  li.append(a,l,s);return{li,t,m,y,n};
+}
+function draw(){
+  if(!loaded)return;
+  const c={sudah:0,belum:0,tanya:0};items.forEach(v=>c[st(v)]++);
+  $('count').textContent=c.sudah+' sudah diupload, '+c.belum+' belum, '+c.tanya+' belum dijawab';
+  const open=items.filter(v=>st(v)==='tanya'),cur=open.find(v=>!skipped.has(v.id));
+  $('qa').hidden=!cur;$('done').hidden=!!cur;$('skip').hidden=!cur&&!open.length;$('see').hidden=!cur||!view(cur);
+  $('skip').textContent=cur?'Lewati':'Tanya lagi yang dilewati';
+  $('undo').disabled=!undo.length;
+  if(cur){$('cat').textContent=KAT[cur.kategori]+', sisa '+open.length+' pertanyaan';$('ttl').textContent=cur.judul;$('meta').textContent=meta(cur);$('see').href=view(cur);$('see').textContent=cur.kosong?'Buka foldernya dulu':'Lihat videonya dulu'}
+  else if(!items.length){$('dt').textContent='Daftarnya masih kosong';$('dp').textContent='Klik Cek video baru di Drive.'}
+  else if(open.length){$('dt').textContent=open.length+' video kamu lewati';$('dp').textContent='Bisa dijawab kapan saja.'}
+  else{$('dt').textContent='Semua sudah dijawab';const k=items.filter(v=>st(v)==='belum'&&v.kosong).length;$('dp').textContent=c.belum?(c.belum-k)+' video siap diupload'+(k?', '+k+' folder masih menunggu videonya':'')+'. Pilih "Belum diupload" di bawah.':'Semua video sudah diupload.'}
+  const q=$('q').value.trim().toLowerCase();let total=0;
+  for(const k in KAT){let n=0;
+    items.filter(v=>v.kategori===k).forEach((v,i)=>{
+      let r=rows.get(v.id);if(!r)rows.set(v.id,r=row(v));
+      if($(k).children[i]!==r.li)$(k).insertBefore(r.li,$(k).children[i]||null);
+      r.t.textContent=v.judul;r.m.textContent=meta(v);
+      r.y.setAttribute('aria-pressed',st(v)==='sudah');r.n.setAttribute('aria-pressed',st(v)==='belum');
+      const show=(fs==='semua'||st(v)===fs)&&(fk==='semua'||fk===k)&&(!q||String(v.judul).toLowerCase().includes(q));
+      r.li.hidden=!show;if(show)n++;
+    });
+    $('s-'+k).hidden=!n;total+=n}
+  $('none').hidden=!!total||!items.length;
+  for(const b of $('fs').children){const k=b.dataset.k;b.textContent=FS[k]+' ('+(k==='semua'?items.length:c[k])+')';b.setAttribute('aria-pressed',k===fs)}
+  for(const b of $('fk').children)b.setAttribute('aria-pressed',b.dataset.k===fk);
+}
+for(const[id,o,set]of[['fs',FS,k=>fs=k],['fk',FK,k=>fk=k]])for(const k in o){const b=el('button','',o[k]);b.dataset.k=k;b.setAttribute('aria-pressed',k==='semua');b.onclick=()=>{set(k);draw()};$(id).append(b)}
+const cur=()=>items.find(v=>st(v)==='tanya'&&!skipped.has(v.id));
+$('yes').onclick=()=>{const v=cur();if(v)save(v,'sudah')};
+$('no').onclick=()=>{const v=cur();if(v)save(v,'belum')};
+$('skip').onclick=()=>{const v=cur();v?skipped.add(v.id):skipped.clear();draw()};
+$('undo').onclick=()=>{const u=undo.pop();const v=u&&items.find(i=>i.id===u[0]);if(v){skipped.delete(v.id);save(v,u[1],true)}else draw()};
+$('q').oninput=draw;
+// Tanpa skrip: status disimpan di browser ini. Dengan skrip: semua perangkat memakai data yang sama.
+const ambil=k=>{try{return localStorage.getItem(k)}catch(e){return null}},taruh=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+let skrip=null;
+{const m=location.hash.match(/^#hubung-([\w-]{20,})$/);if(m){taruh('xmpe-skrip',m[1]);skrip=m[1];history.replaceState(null,'',location.pathname)}else{const k=ambil('xmpe-skrip');if(okId(k))skrip=k}}
+const url=()=>'https://script.google.com/macros/s/'+skrip+'/exec';
+async function panggil(body){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),120000);
+  try{
+    const x=await fetch(body?url():url()+'?a=data',{signal:c.signal,...(body?{method:'POST',body:JSON.stringify(body)}:{})});
+    const j=await x.json();if(!j.ok)throw new Error(j.pesan||'gagal');return j;
+  }finally{clearTimeout(t)}
+}
+async function simpanStatus(id,status){
+  if(skrip)return panggil({a:'status',id,status});
+  const m=JSON.parse(ambil('xmpe-status')||'{}');m[id]=status;if(!taruh('xmpe-status',JSON.stringify(m)))throw 1;
+}
+function terima(list){
+  const old=new Map(items.map(v=>[v.id,v]));
+  items=list.filter(v=>v&&okId(v.id)&&KAT[v.kategori]).map(v=>busy.has(v.id)&&old.has(v.id)?{...v,status:old.get(v.id).status}:{...v})
+    .sort((a,b)=>a.kategori.localeCompare(b.kategori)||String(b.tanggal).localeCompare(String(a.tanggal))||String(a.judul).localeCompare(String(b.judul)));
+  const ids=new Set(items.map(v=>v.id));for(const[k,r]of rows)if(!ids.has(k)){r.li.remove();rows.delete(k)}
+  loaded=true;draw();
+}
+async function sync(){
+  if(!skrip){$('setup').hidden=!$('setup').hidden;return}
+  if(syncing||!loaded)return;
+  syncing=true;$('sync').disabled=true;$('sync').textContent='Mengecek Drive…';$('sm').textContent='';
+  try{
+    // Jawaban yang masih dikirim ditunggu dulu supaya tidak tertimpa data lama.
+    while(busy.size)await new Promise(r=>setTimeout(r,200));
+    const j=await panggil({a:'cek'}),o=j.baru,n=x=>o.filter(v=>v.jenis===x).length;
+    terima(j.items);
+    const jam=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    const b=[n('video')&&n('video')+' video baru',n('isi')&&n('isi')+' folder kosong sekarang ada videonya',n('folder')&&n('folder')+' folder baru yang masih kosong'].filter(Boolean);
+    $('sm').textContent=(b.length?b.join(', ')+': '+o.slice(0,6).map(v=>v.judul).join(', ')+(o.length>6?', dan '+(o.length-6)+' lainnya':''):'Tidak ada yang baru di Drive')+'. Dicek pukul '+jam+'.';
+  }catch(e){$('sm').textContent='Drive belum bisa dicek. Coba lagi sebentar lagi.'}
+  syncing=false;$('sync').disabled=false;$('sync').textContent='Cek video baru di Drive';
+}
+$('sync').onclick=sync;
+let kode='';
+fetch('Kode.gs').then(x=>x.ok?x.text():'').then(t=>{kode=t;$('kode').value=t}).catch(()=>{});
+$('copy').onclick=async()=>{
+  try{if(!kode)throw 1;await navigator.clipboard.writeText(kode);$('cs').textContent='Kode tersalin'}
+  catch(e){$('kode').hidden=false;$('kode').select();$('cs').textContent=kode?'Salin kode di bawah ini':'Kode belum termuat, muat ulang halaman'}
+};
+const fail=()=>{if(loaded)return;$('count').textContent='Daftar belum bisa dimuat';$('dt').textContent='Daftar belum bisa dimuat';$('dp').textContent='Cek internet, lalu muat ulang halaman ini.'};
+const timer=setTimeout(fail,20000);
+(async()=>{
+  try{
+    const awal=async()=>{const x=await fetch('data.json');if(!x.ok)throw 1;const m=JSON.parse(ambil('xmpe-status')||'{}');return(await x.json()).map(v=>v.id in m?{...v,status:m[v.id]}:v)};
+    if(skrip){
+      let j=await panggil();
+      if(!j.items.length)j=await panggil({a:'awal',items:await awal()});
+      terima(j.items);clearTimeout(timer);sync();
+    }else{terima(await awal());clearTimeout(timer);$('sm').textContent='Google Drive belum disambungkan. Status sementara tersimpan di browser ini saja.'}
+  }catch(e){clearTimeout(timer);fail()}
+})();
+}
+</script></body></html>
