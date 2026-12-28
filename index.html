@@ -23,10 +23,10 @@ button,input,a.btn{font:inherit;min-height:44px;border-radius:8px}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #f0a020;outline-offset:2px}
 #setup{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,4vw,28px);margin-bottom:20px}
-#setup h2{margin:0 0 8px;font-size:22px}#setup ol{padding-left:22px;margin-block:0 12px}#setup li{display:list-item;border:0;padding:4px 0}#setup li b{display:inline;font-size:inherit}
+#setup h2{margin:0 0 8px;font-size:22px}#setup ol{padding-left:22px;margin-block:0 12px}#setup li{padding:4px 0}
 #setup a{color:var(--bluetext);font-weight:600}#copy{background:var(--blue);color:#fff;border:0;padding:0 16px;font-weight:600;margin-block:4px}
 #kode{width:100%;height:160px;font:13px/1.4 monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-#ask{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,4vw,32px);min-height:250px}
+#ask{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,4vw,32px);}
 #ask p{margin:0;color:var(--soft)}
 #ask h2{font-size:clamp(24px,5vw,36px);line-height:1.1;margin:8px 0;overflow-wrap:anywhere}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:20px 12px}
@@ -41,18 +41,24 @@ main{padding-block:24px 64px}
 .chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #q{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px}
 h3{font-size:22px;margin-block:32px 4px}
-ul{list-style:none;padding:0;margin-block:0}
-li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 20px;align-items:center;border-top:1px solid var(--line);padding-block:12px}
-li b{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
-li small{font-size:14px;color:var(--soft)}
+main ul{list-style:none;padding:0;margin-block:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 16px}
+main li{display:flex;flex-direction:column;gap:8px;min-width:0}
+main li>div:nth-child(2){flex:1}
+main li b{display:block;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+main li small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
+.th{display:grid;place-items:center;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line);color:var(--soft);text-align:center;font-size:14px;text-decoration:none}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th span{padding:12px}
+#qa{display:flow-root}
+#pic{float:right;width:clamp(84px,24vw,130px);margin:0 0 12px 16px}
 .links{display:flex;gap:16px}
 .seg{display:flex}
-.seg button{width:82px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600}
+.seg button{flex:1;min-width:0;padding:0;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600}
 .seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
 .seg .y[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .seg .n[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
 #msg{margin-block:12px 0;font-weight:600}#msg:empty{display:none}
-@media(max-width:640px){li{grid-template-columns:minmax(0,1fr) auto}li>div:first-child{grid-column:1/-1}}
+@media(max-width:420px){main ul{grid-template-columns:1fr 1fr;gap:24px 12px}}
 </style></head><body>
 <header>
 <h1>Daftar video XMPE</h1>
@@ -70,7 +76,7 @@ li small{font-size:14px;color:var(--soft)}
 <p>Jangan bagikan link Web app itu: siapa pun yang punya bisa mengubah status video.</p>
 </section>
 <section id="ask" aria-label="Pertanyaan">
-<div id="qa" hidden>
+<div id="qa" hidden><a id="pic" class="th"></a>
 <p id="cat"></p><h2 id="ttl"></h2><p id="meta"></p>
 <div class="big"><button id="yes">Sudah diupload</button><button id="no">Belum</button></div>
 </div>
@@ -97,7 +103,7 @@ const st=v=>v.status==='sudah'||v.status==='belum'?v.status:'tanya';
 const okId=s=>/^[\w-]+$/.test(s||'');
 const view=v=>!okId(v.driveId)?'':v.kosong?'https://drive.google.com/drive/folders/'+v.driveId:'https://drive.google.com/file/d/'+v.driveId+'/view';
 const date=s=>{const[a,b,c]=String(s||'').split('-').map(Number);return a?new Date(a,b-1,c).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):''};
-const meta=v=>v.kosong?'Videonya belum ada di folder Drive':['Masuk Drive '+date(v.tanggal),v.mb?v.mb+' MB':'',v.catatan||''].filter(Boolean).join(' · ');
+const meta=v=>v.kosong?'Videonya belum ada di folder Drive':[date(v.tanggal),v.mb?v.mb+' MB':'',v.catatan||''].filter(Boolean).join(' · ');
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 async function save(v,status,isUndo){
   if(busy.has(v.id))return;
@@ -108,8 +114,18 @@ async function save(v,status,isUndo){
   catch(e){v.status=old;if(!isUndo){const i=undo.findLastIndex(u=>u[0]===v.id);if(i>=0)undo.splice(i,1)}$('msg').textContent='Jawaban untuk "'+v.judul+'" belum tersimpan. Cek internet, lalu coba lagi.'}
   busy.delete(v.id);draw();
 }
+function gambar(a,v){
+  a.replaceChildren();a.removeAttribute('href');
+  const u=view(v);if(u){a.href=u;a.target='_blank';a.rel='noopener'}
+  a.setAttribute('aria-label',(v.kosong?'Buka folder ':'Lihat video ')+v.judul);
+  if(v.kosong||!u){a.append(el('span','','Videonya belum ada'));return}
+  const i=el('img');i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';
+  i.onerror=()=>i.replaceWith(el('span','','Gambar belum tersedia'));
+  i.src='https://drive.google.com/thumbnail?id='+v.driveId+'&sz=w400';a.append(i);
+}
+const kunci=v=>v.driveId+(v.kosong?'|kosong':'');
 function row(v){
-  const li=el('li'),a=el('div'),t=el('b'),m=el('small');a.append(t,m);
+  const li=el('li'),g=el('a','th'),a=el('div'),t=el('b'),m=el('small');a.append(t,m);gambar(g,v);
   const l=el('div','links');
   const mk=(x,h)=>{const n=el('a','text',x);n.href=h;n.target='_blank';n.rel='noopener';l.append(n)};
   const u=view(v);
@@ -118,7 +134,7 @@ function row(v){
   const y=el('button','y','Sudah'),n=el('button','n','Belum');s.append(y,n);
   y.onclick=()=>{const c=items.find(i=>i.id===v.id);if(c)save(c,st(c)==='sudah'?'':'sudah')};
   n.onclick=()=>{const c=items.find(i=>i.id===v.id);if(c)save(c,st(c)==='belum'?'':'belum')};
-  li.append(a,l,s);return{li,t,m,y,n};
+  li.append(g,a,l,s);return{li,t,m,y,n,k:kunci(v)};
 }
 function draw(){
   if(!loaded)return;
@@ -128,16 +144,16 @@ function draw(){
   $('qa').hidden=!cur;$('done').hidden=!!cur;$('skip').hidden=!cur&&!open.length;$('see').hidden=!cur||!view(cur);
   $('skip').textContent=cur?'Lewati':'Tanya lagi yang dilewati';
   $('undo').disabled=!undo.length;
-  if(cur){$('cat').textContent=KAT[cur.kategori]+', sisa '+open.length+' pertanyaan';$('ttl').textContent=cur.judul;$('meta').textContent=meta(cur);$('see').href=view(cur);$('see').textContent=cur.kosong?'Buka foldernya dulu':'Lihat videonya dulu'}
+  if(cur){if($('pic').dataset.k!==kunci(cur)){$('pic').dataset.k=kunci(cur);gambar($('pic'),cur)}$('cat').textContent=KAT[cur.kategori]+', sisa '+open.length+' pertanyaan';$('ttl').textContent=cur.judul;$('meta').textContent=meta(cur);$('see').href=view(cur);$('see').textContent=cur.kosong?'Buka foldernya dulu':'Lihat videonya dulu'}
   else if(!items.length){$('dt').textContent='Daftarnya masih kosong';$('dp').textContent='Klik Cek video baru di Drive.'}
   else if(open.length){$('dt').textContent=open.length+' video kamu lewati';$('dp').textContent='Bisa dijawab kapan saja.'}
   else{$('dt').textContent='Semua sudah dijawab';const k=items.filter(v=>st(v)==='belum'&&v.kosong).length;$('dp').textContent=c.belum?(c.belum-k)+' video siap diupload'+(k?', '+k+' folder masih menunggu videonya':'')+'. Pilih "Belum diupload" di bawah.':'Semua video sudah diupload.'}
   const q=$('q').value.trim().toLowerCase();let total=0;
   for(const k in KAT){let n=0;
     items.filter(v=>v.kategori===k).forEach((v,i)=>{
-      let r=rows.get(v.id);if(!r)rows.set(v.id,r=row(v));
+      let r=rows.get(v.id);if(r&&r.k!==kunci(v)){r.li.remove();r=null}if(!r)rows.set(v.id,r=row(v));
       if($(k).children[i]!==r.li)$(k).insertBefore(r.li,$(k).children[i]||null);
-      r.t.textContent=v.judul;r.m.textContent=meta(v);
+      r.t.textContent=v.judul;r.m.textContent=v.kosong?'':meta(v);
       r.y.setAttribute('aria-pressed',st(v)==='sudah');r.n.setAttribute('aria-pressed',st(v)==='belum');
       const show=(fs==='semua'||st(v)===fs)&&(fk==='semua'||fk===k)&&(!q||String(v.judul).toLowerCase().includes(q));
       r.li.hidden=!show;if(show)n++;
@@ -173,7 +189,7 @@ async function simpanStatus(id,status){
 function terima(list){
   const old=new Map(items.map(v=>[v.id,v]));
   items=list.filter(v=>v&&okId(v.id)&&KAT[v.kategori]).map(v=>busy.has(v.id)&&old.has(v.id)?{...v,status:old.get(v.id).status}:{...v})
-    .sort((a,b)=>a.kategori.localeCompare(b.kategori)||String(b.tanggal).localeCompare(String(a.tanggal))||String(a.judul).localeCompare(String(b.judul)));
+    .sort((a,b)=>a.kategori.localeCompare(b.kategori)||!!a.kosong-!!b.kosong||String(b.tanggal).localeCompare(String(a.tanggal))||String(a.judul).localeCompare(String(b.judul)));
   const ids=new Set(items.map(v=>v.id));for(const[k,r]of rows)if(!ids.has(k)){r.li.remove();rows.delete(k)}
   loaded=true;draw();
 }
