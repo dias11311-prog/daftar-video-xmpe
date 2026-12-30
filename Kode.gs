@@ -25,7 +25,7 @@ function doPost(e) {
     const b = JSON.parse(e.postData.contents);
     if (b.a === 'awal') return json({ ok: true, items: awal(b.items) });
     if (b.a === 'status') return json({ ok: ubahStatus(b.id, b.status) });
-    if (b.a === 'cek') { const baru = cekDrive(); return json({ ok: true, baru: baru, items: baca() }); }
+    if (b.a === 'cek') { const h = cekDrive(); return json({ ok: true, baru: h.baru, hapus: h.hapus, items: baca() }); }
     return json({ ok: false, pesan: 'Perintah tidak dikenal' });
   } catch (err) {
     return json({ ok: false, pesan: String(err && err.message || err) });
@@ -43,19 +43,21 @@ const json = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType
 const props = () => PropertiesService.getScriptProperties();
 const statusSah = s => s === 'sudah' || s === 'belum' || s === '';
 
-function baca() {
+const baca = () => bacaSemua().filter(v => !v.hilang);
+
+function bacaSemua() {
   const p = props().getProperties();
   return Object.keys(p).filter(k => k.indexOf('v_') === 0).map(k => JSON.parse(p[k]));
 }
 
 function awal(items) {
-  const ada = baca();
-  if (ada.length || !Array.isArray(items)) return ada;
+  if (bacaSemua().length || !Array.isArray(items)) return baca();
   const isi = {};
   items.slice(0, 500).forEach(v => {
     if (!/^[\w-]+$/.test(v.id) || !/^[\w-]+$/.test(v.driveId) || !ROOT[v.kategori] || !statusSah(v.status)) return;
     const r = { id: v.id, judul: String(v.judul).slice(0, 200), kategori: v.kategori, tanggal: String(v.tanggal).slice(0, 10), driveId: v.driveId, status: v.status };
     if (v.kosong) r.kosong = true; else r.mb = Number(v.mb) || 0;
+    if (/^[\w-]+$/.test(v.folderId || '')) r.folderId = v.folderId;
     isi['v_' + v.id] = JSON.stringify(r);
   });
   props().setProperties(isi);
@@ -89,25 +91,29 @@ function daftarVideo(folder) {
   return out;
 }
 
+// Mencocokkan daftar dengan isi Drive. Video yang sudah tidak ada di Drive ditandai "hilang", bukan dihapus,
+// supaya statusnya kembali kalau file itu dipulihkan dari Sampah.
 function cekDrive() {
-  const semua = baca(), kenal = {}, kosong = {}, isi = {}, baru = [];
-  semua.forEach(v => { kenal[v.driveId] = true; if (v.kosong) kosong[v.driveId] = v; });
+  const semua = bacaSemua(), kenal = {}, kosong = {}, isi = {}, baru = [], hapus = [], letak = {}, folderKosong = {};
+  semua.forEach(v => { kenal[v.driveId] = true; if (v.kosong && !v.hilang) kosong[v.driveId] = v; });
   const simpan = (v, jenis) => { isi['v_' + v.id] = JSON.stringify(v); kenal[v.driveId] = true; baru.push({ jenis: jenis, judul: v.judul }); };
 
   const telusur = (folder, kat, dalam) => {
     const fid = folder.getId(), video = daftarVideo(folder);
+    if (!video.length) folderKosong[fid] = true;
     video.forEach(f => {
       const id = f.getId();
+      letak[id] = fid;
       if (kenal[id]) return;
-      const data = { driveId: id, tanggal: tgl(f.getDateCreated()), mb: Math.round(f.getSize() / 1e6) };
+      const data = { driveId: id, folderId: fid, tanggal: tgl(f.getDateCreated()), mb: Math.round(f.getSize() / 1e6) };
       const k = kosong[fid];
       if (k) {
         delete kosong[fid];
-        simpan({ id: k.id, judul: k.judul, kategori: k.kategori, status: k.status, driveId: data.driveId, tanggal: data.tanggal, mb: data.mb }, 'isi');
+        simpan(Object.assign({ id: k.id, judul: k.judul, kategori: k.kategori, status: k.status }, data), 'isi');
         return;
       }
       const judul = rapi(dalam === 1 && video.length === 1 ? folder.getName() : f.getName(), kat);
-      simpan({ id: 'd_' + id, judul: judul, kategori: kat, status: '', driveId: id, tanggal: data.tanggal, mb: data.mb }, 'video');
+      simpan(Object.assign({ id: 'd_' + id, judul: judul, kategori: kat, status: '' }, data), 'video');
     });
     let anak = 0;
     if (dalam < 3) {
@@ -115,10 +121,23 @@ function cekDrive() {
       while (it.hasNext()) { anak++; telusur(it.next(), kat, dalam + 1); }
     }
     if (dalam === 1 && !video.length && !anak && !kenal[fid]) {
-      simpan({ id: 'd_' + fid, judul: rapi(folder.getName(), kat), kategori: kat, status: '', driveId: fid, tanggal: tgl(folder.getDateCreated()), kosong: true }, 'folder');
+      const lama = semua.find(v => v.folderId === fid);
+      simpan({ id: 'd_' + fid, judul: rapi(folder.getName(), kat), kategori: kat, status: lama ? lama.status : '', driveId: fid, tanggal: tgl(folder.getDateCreated()), kosong: true }, 'folder');
     }
   };
+  // Kalau Drive gagal dibaca di tengah jalan, proses berhenti di sini dan tidak ada yang diubah.
   Object.keys(ROOT).forEach(kat => telusur(DriveApp.getFolderById(ROOT[kat]), kat, 0));
-  if (baru.length) props().setProperties(isi);
-  return baru;
+
+  semua.forEach(v => {
+    const ganti = isi['v_' + v.id], ada = v.kosong ? folderKosong[v.driveId] : letak[v.driveId];
+    if (!ada && !v.hilang && !v.kosong) hapus.push({ judul: v.judul });
+    if (ganti) return;
+    const n = Object.assign({}, v);
+    if (ada) { delete n.hilang; if (!v.kosong) n.folderId = letak[v.driveId]; }
+    else n.hilang = true;
+    if (v.hilang && ada) baru.push({ jenis: v.kosong ? 'folder' : 'video', judul: v.judul });
+    if (JSON.stringify(n) !== JSON.stringify(v)) isi['v_' + v.id] = JSON.stringify(n);
+  });
+  if (Object.keys(isi).length) props().setProperties(isi);
+  return { baru: baru, hapus: hapus };
 }

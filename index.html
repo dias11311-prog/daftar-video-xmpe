@@ -51,7 +51,7 @@ main li small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
 .th span{padding:12px}
 #qa{display:flow-root}
 #pic{float:right;width:clamp(84px,24vw,130px);margin:0 0 12px 16px}
-.links{display:flex;gap:16px}
+.links{display:flex;flex-wrap:wrap;gap:0 16px}
 .seg{display:flex}
 .seg button{flex:1;min-width:0;padding:0;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600}
 .seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
@@ -63,7 +63,7 @@ main li small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
 <header>
 <h1>Daftar video XMPE</h1>
 <p id="count" role="status">Memuat daftar video…</p>
-<div class="sync"><button id="sync">Cek video baru di Drive</button><p id="sm" role="status"></p></div>
+<div class="sync"><button id="sync">Cocokkan dengan Drive</button><p id="sm" role="status"></p></div>
 <section id="setup" hidden aria-label="Sambungkan Google Drive">
 <h2>Sambungkan Google Drive, cukup sekali</h2>
 <ol>
@@ -81,7 +81,7 @@ main li small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
 <div class="big"><button id="yes">Sudah diupload</button><button id="no">Belum</button></div>
 </div>
 <div id="done"><h2 id="dt">Sebentar…</h2><p id="dp"></p></div>
-<div class="row"><a class="text" id="see" target="_blank" rel="noopener" hidden>Lihat videonya dulu</a><button class="text" id="skip" hidden>Lewati</button><button class="text" id="undo" disabled>Batalkan jawaban terakhir</button></div>
+<div class="row"><a class="text" id="see" target="_blank" rel="noopener" hidden>Lihat foldernya dulu</a><button class="text" id="skip" hidden>Lewati</button><button class="text" id="undo" disabled>Batalkan jawaban terakhir</button></div>
 </section>
 </header>
 <main>
@@ -101,7 +101,8 @@ let syncing=false,items=[],fs='semua',fk='semua',loaded=false;
 const rows=new Map(),skipped=new Set(),undo=[],busy=new Set();
 const st=v=>v.status==='sudah'||v.status==='belum'?v.status:'tanya';
 const okId=s=>/^[\w-]+$/.test(s||'');
-const view=v=>!okId(v.driveId)?'':v.kosong?'https://drive.google.com/drive/folders/'+v.driveId:'https://drive.google.com/file/d/'+v.driveId+'/view';
+const fold=v=>v.kosong?v.driveId:v.folderId;
+const view=v=>okId(fold(v))?'https://drive.google.com/drive/folders/'+fold(v):okId(v.driveId)?'https://drive.google.com/file/d/'+v.driveId+'/view':'';
 const date=s=>{const[a,b,c]=String(s||'').split('-').map(Number);return a?new Date(a,b-1,c).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):''};
 const meta=v=>v.kosong?'Videonya belum ada di folder Drive':[date(v.tanggal),v.mb?v.mb+' MB':'',v.catatan||''].filter(Boolean).join(' · ');
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
@@ -117,19 +118,19 @@ async function save(v,status,isUndo){
 function gambar(a,v){
   a.replaceChildren();a.removeAttribute('href');
   const u=view(v);if(u){a.href=u;a.target='_blank';a.rel='noopener'}
-  a.setAttribute('aria-label',(v.kosong?'Buka folder ':'Lihat video ')+v.judul);
+  a.setAttribute('aria-label',(okId(fold(v))?'Buka folder ':'Lihat video ')+v.judul);
   if(v.kosong||!u){a.append(el('span','','Videonya belum ada'));return}
   const i=el('img');i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';
   i.onerror=()=>i.replaceWith(el('span','','Gambar belum tersedia'));
   i.src='https://drive.google.com/thumbnail?id='+v.driveId+'&sz=w400';a.append(i);
 }
-const kunci=v=>v.driveId+(v.kosong?'|kosong':'');
+const kunci=v=>v.driveId+(v.kosong?'|kosong':'|'+(v.folderId||''));
 function row(v){
   const li=el('li'),g=el('a','th'),a=el('div'),t=el('b'),m=el('small');a.append(t,m);gambar(g,v);
   const l=el('div','links');
   const mk=(x,h)=>{const n=el('a','text',x);n.href=h;n.target='_blank';n.rel='noopener';l.append(n)};
   const u=view(v);
-  if(u){mk(v.kosong?'Buka folder':'Lihat',u);if(!v.kosong)mk('Download','https://drive.google.com/uc?export=download&id='+v.driveId)}
+  if(u){mk(okId(fold(v))?'Lihat folder':'Lihat',u);if(!v.kosong)mk('Download','https://drive.google.com/uc?export=download&id='+v.driveId)}
   const s=el('div','seg');s.setAttribute('role','group');s.setAttribute('aria-label','Status '+v.judul);
   const y=el('button','y','Sudah'),n=el('button','n','Belum');s.append(y,n);
   y.onclick=()=>{const c=items.find(i=>i.id===v.id);if(c)save(c,st(c)==='sudah'?'':'sudah')};
@@ -144,8 +145,8 @@ function draw(){
   $('qa').hidden=!cur;$('done').hidden=!!cur;$('skip').hidden=!cur&&!open.length;$('see').hidden=!cur||!view(cur);
   $('skip').textContent=cur?'Lewati':'Tanya lagi yang dilewati';
   $('undo').disabled=!undo.length;
-  if(cur){if($('pic').dataset.k!==kunci(cur)){$('pic').dataset.k=kunci(cur);gambar($('pic'),cur)}$('cat').textContent=KAT[cur.kategori]+', sisa '+open.length+' pertanyaan';$('ttl').textContent=cur.judul;$('meta').textContent=meta(cur);$('see').href=view(cur);$('see').textContent=cur.kosong?'Buka foldernya dulu':'Lihat videonya dulu'}
-  else if(!items.length){$('dt').textContent='Daftarnya masih kosong';$('dp').textContent='Klik Cek video baru di Drive.'}
+  if(cur){if($('pic').dataset.k!==kunci(cur)){$('pic').dataset.k=kunci(cur);gambar($('pic'),cur)}$('cat').textContent=KAT[cur.kategori]+', sisa '+open.length+' pertanyaan';$('ttl').textContent=cur.judul;$('meta').textContent=meta(cur);$('see').href=view(cur);$('see').textContent=okId(fold(cur))?'Lihat foldernya dulu':'Lihat videonya dulu'}
+  else if(!items.length){$('dt').textContent='Daftarnya masih kosong';$('dp').textContent='Klik Cocokkan dengan Drive.'}
   else if(open.length){$('dt').textContent=open.length+' video kamu lewati';$('dp').textContent='Bisa dijawab kapan saja.'}
   else{$('dt').textContent='Semua sudah dijawab';const k=items.filter(v=>st(v)==='belum'&&v.kosong).length;$('dp').textContent=c.belum?(c.belum-k)+' video siap diupload'+(k?', '+k+' folder masih menunggu videonya':'')+'. Pilih "Belum diupload" di bawah.':'Semua video sudah diupload.'}
   const q=$('q').value.trim().toLowerCase();let total=0;
@@ -196,17 +197,18 @@ function terima(list){
 async function sync(){
   if(!skrip){$('setup').hidden=!$('setup').hidden;return}
   if(syncing||!loaded)return;
-  syncing=true;$('sync').disabled=true;$('sync').textContent='Mengecek Drive…';$('sm').textContent='';
+  syncing=true;$('sync').disabled=true;$('sync').textContent='Mencocokkan dengan Drive…';$('sm').textContent='';
   try{
     // Jawaban yang masih dikirim ditunggu dulu supaya tidak tertimpa data lama.
     while(busy.size)await new Promise(r=>setTimeout(r,200));
-    const j=await panggil({a:'cek'}),o=j.baru,n=x=>o.filter(v=>v.jenis===x).length;
+    const j=await panggil({a:'cek'}),o=j.baru,h=j.hapus||[],n=x=>o.filter(v=>v.jenis===x).length;
     terima(j.items);
     const jam=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
     const b=[n('video')&&n('video')+' video baru',n('isi')&&n('isi')+' folder kosong sekarang ada videonya',n('folder')&&n('folder')+' folder baru yang masih kosong'].filter(Boolean);
-    $('sm').textContent=(b.length?b.join(', ')+': '+o.slice(0,6).map(v=>v.judul).join(', ')+(o.length>6?', dan '+(o.length-6)+' lainnya':''):'Tidak ada yang baru di Drive')+'. Dicek pukul '+jam+'.';
+    const hp=h.length?h.length+' video yang sudah tidak ada di Drive dikeluarkan dari daftar: '+h.slice(0,6).map(v=>v.judul).join(', ')+(h.length>6?', dan '+(h.length-6)+' lainnya':''):'';
+    $('sm').textContent=[hp,b.length?b.join(', ')+': '+o.slice(0,6).map(v=>v.judul).join(', ')+(o.length>6?', dan '+(o.length-6)+' lainnya':''):hp?'':'Tidak ada yang berubah di Drive'].filter(Boolean).join('. ')+'. Dicek pukul '+jam+'.';
   }catch(e){$('sm').textContent='Drive belum bisa dicek. Coba lagi sebentar lagi.'}
-  syncing=false;$('sync').disabled=false;$('sync').textContent='Cek video baru di Drive';
+  syncing=false;$('sync').disabled=false;$('sync').textContent='Cocokkan dengan Drive';
 }
 $('sync').onclick=sync;
 let kode='';
