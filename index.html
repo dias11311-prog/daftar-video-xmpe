@@ -4,70 +4,132 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Daftar video edukasi, home tour dan beauty: mana yang sudah dan belum diupload.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2456b0">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101426);--ink:light-dark(#151a33,#f1f3fb);--soft:light-dark(#5a607a,#b0b6cf);--line:light-dark(#d9dce8,#323958);--card:light-dark(#fff,#1a2039);--blue:#2456b0;--red:#c42c42;--bluetext:light-dark(#2456b0,#9dbcff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5fa,#101426);--card:light-dark(#fff,#1a2039);--ink:light-dark(#151a33,#f1f3fb);--soft:light-dark(#555b75,#b0b6cf);
+--line:light-dark(#d5d9e6,#343c5e);--edge:light-dark(#858ba3,#737c9f);--wait:light-dark(#a3a9be,#6a7296);
+--blue:#2456b0;--bluetext:light-dark(#2456b0,#9dbcff);--bluebar:light-dark(#2456b0,#6f9bf0);--red:light-dark(#c42c42,#ff8795);--hover:light-dark(#e8edf8,#262e4e)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-header,main{padding-inline:max(5vw,16px)}
-header{background:var(--blue);color:#fff;padding-block:28px 32px}
-header>*,main>*{max-width:960px;margin-inline:auto}
-h1{font-size:clamp(28px,5vw,40px);line-height:1.05;font-weight:800;margin-block:0 6px}
-#count{margin-block:0 12px}
-.sync{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:20px}
-#sync{background:#fff;color:#1c4690;border:0;font-weight:800;padding:0 18px}#sync:disabled{opacity:.7;cursor:progress}
-#sm{margin:0;flex:1 1 240px}
+h1,h2,h3,p,ul{margin:0}ul{list-style:none;padding:0}
+h1,h2,h3{line-height:1.15;text-wrap:balance;overflow-wrap:anywhere}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
 button,input,a.btn{font:inherit;min-height:44px;border-radius:8px}
-button{cursor:pointer}
-:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
-#setup{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,4vw,28px);margin-bottom:20px}
-#setup h2{margin:0 0 8px;font-size:22px}#setup ol{padding-left:22px;margin-block:0 12px}#setup li{padding:4px 0}
-#setup a{color:var(--bluetext);font-weight:600}#copy{background:var(--blue);color:#fff;border:0;padding:0 16px;font-weight:600;margin-block:4px}
-#kode{width:100%;height:160px;font:13px/1.4 monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-#ask{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,4vw,32px);}
-#ask p{margin:0;color:var(--soft)}
-#ask h2{font-size:clamp(24px,5vw,36px);line-height:1.1;margin:8px 0;overflow-wrap:anywhere}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:20px 12px}
-.big button{min-height:64px;border:0;color:#fff;font-weight:800;font-size:18px}
-#yes{background:var(--blue)}#no{background:var(--red)}
-.row{display:flex;flex-wrap:wrap;gap:4px 18px}
-.text{background:none;border:0;padding:0;color:var(--bluetext);text-decoration:underline;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
-.text:disabled{opacity:.45;cursor:default}
-main{padding-block:24px 64px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chips button{border:1px solid var(--line);background:none;color:var(--ink);padding:0 14px}
-.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#q{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px}
-h3{font-size:22px;margin-block:32px 4px}
-main ul{list-style:none;padding:0;margin-block:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 16px}
-main li{display:flex;flex-direction:column;gap:8px;min-width:0}
-main li>div:nth-child(2){flex:1}
-main li b{display:block;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
-main li small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
-.th{display:grid;place-items:center;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line);color:var(--soft);text-align:center;font-size:14px;text-decoration:none}
-.th img{width:100%;height:100%;object-fit:cover;display:block}
-.th span{padding:12px}
-#qa{display:flow-root}
-#pic{float:right;width:clamp(84px,24vw,130px);margin:0 0 12px 16px}
+button,a{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.6}
+:focus-visible{outline:3px solid light-dark(#c97700,#ffb43d);outline-offset:2px}
+header :focus-visible,#ask :focus-visible{outline-color:#ffc665}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;border:1px solid var(--edge);background:none;color:var(--ink);font-weight:600;line-height:1.2;text-align:center;text-decoration:none}
+.btn:hover{background:var(--hover)}.btn:active{transform:translateY(1px)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}.btn.main:hover{background:#1b4590}
+.text{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;color:var(--bluetext);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.text:hover{text-decoration-thickness:2px}
+
+header{background:var(--blue);color:#fff;padding-block:16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+h1{font-size:22px;font-weight:800;margin-right:auto}
+header .btn{background:#fff;color:#1c4690;border-color:#fff}header .btn:hover{background:#e3ebfb}
+#sm{flex:1 0 100%;font-size:15px}#sm:empty{display:none}
+#setup{background:var(--card);color:var(--ink);border-radius:12px;padding:clamp(18px,4vw,28px);margin-top:16px}
+#setup h2{font-size:22px;margin-bottom:8px}#setup ol{padding-left:22px;margin-block:0 12px}#setup li{padding:4px 0}
+#setup a{color:var(--bluetext);font-weight:600}#setup #copy{background:var(--blue);color:#fff}
+#kode{width:100%;height:160px;margin-top:8px;font:13px/1.4 monospace;background:var(--bg);color:var(--ink);border:1px solid var(--edge)}
+
+main{padding-block:clamp(24px,4vw,44px) 96px}
+.now{display:grid;gap:28px clamp(28px,5vw,64px)}
+#head{font-size:clamp(32px,6vw,52px);font-weight:800;line-height:1.02;letter-spacing:-.02em}
+#sub{color:var(--soft);margin-top:10px}
+#bar{display:flex;gap:3px;height:14px;margin-block:22px 14px}
+#bar i{flex:0 1 auto;min-width:6px;border-radius:3px;background:var(--c)}
+.sudah{--c:var(--bluebar)}.siap{--c:var(--red)}.tunggu{--c:var(--wait)}.tanya{--c:var(--ink)}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#stats button{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;padding:10px 12px;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--ink);line-height:1.2}
+#stats button:not([aria-pressed=true],:disabled):hover{border-color:var(--edge);background:var(--hover)}
+#stats b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+#stats span{display:flex;align-items:center;gap:7px;font-size:15px}
+#stats span::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--c)}
+#stats [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#stats [aria-pressed=true] span::before{box-shadow:0 0 0 2px var(--bg)}
+
+#ask{background:var(--blue);color:#fff;border-radius:14px;padding:clamp(16px,3vw,24px);align-self:start}
+#qa{display:grid;grid-template-columns:clamp(84px,26%,132px) 1fr;gap:4px 18px;align-items:start}
+#ttl{font-size:clamp(22px,3vw,28px);font-weight:800;margin-block:6px}
+#cat,#meta{font-size:15px}
+#ask .text{color:#fff}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.big button{min-height:56px;border:2px solid #fff;font-weight:800;line-height:1.15;padding:6px 10px}
+#yes{background:#fff;color:#1c4690}#yes:hover{background:#e3ebfb}#no{background:none;color:#fff}#no:hover{background:#1b4590}
+.row{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding-block:12px;margin-top:clamp(24px,4vw,40px);background:var(--bg);scroll-margin-top:0}
+#q{flex:1 1 260px;border:1px solid var(--edge);background:var(--card);color:var(--ink);padding:0 14px}
+#q::placeholder{color:var(--soft);opacity:1}
+#fk{display:flex;flex:0 1 auto}
+#fk button{padding:0 14px;border:1px solid var(--edge);background:var(--card);color:var(--ink);font-weight:600;border-radius:0;margin-left:-1px}
+#fk button:first-child{border-radius:8px 0 0 8px;margin:0}#fk button:last-child{border-radius:0 8px 8px 0}
+#fk button:not([aria-pressed=true]):hover{background:var(--hover)}#fk [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#fk :focus-visible{z-index:1;position:relative}
+#msg{font-weight:600;color:var(--red);margin-block:8px}#msg:empty{display:none}
+.grp{margin-top:36px}.tools~.grp:not([hidden]){margin-top:20px}.grp:not([hidden])~.grp:not([hidden]){margin-top:48px}
+.grp h2{font-size:24px;font-weight:800}.grp>p{color:var(--soft);margin-top:4px}
+.grp ul{margin-top:16px}
+#none{padding-block:32px}
+
+.th{display:grid;place-items:center;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:var(--hover);color:var(--soft);text-align:center;font-size:13px;line-height:1.3;text-decoration:none}
+a.th:hover img{filter:brightness(.88)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}.th span{padding:6px}
+li h3{font-size:16px;font-weight:600;line-height:1.3}
+li small{display:block;font-size:14px;line-height:1.4;color:var(--soft);margin-top:3px}
 .links{display:flex;flex-wrap:wrap;gap:0 16px}
-.seg{display:flex}
-.seg button{flex:1;min-width:0;padding:0;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600}
-.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
-.seg .y[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.seg .n[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
-#msg{margin-block:12px 0;font-weight:600}#msg:empty{display:none}
-@media(max-width:420px){main ul{grid-template-columns:1fr 1fr;gap:24px 12px}}
+.set{display:flex;gap:8px}.set .btn{flex:1;padding-inline:10px}
+
+#l-siap,#l-tanya{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px}
+#l-siap li,#l-tanya li{display:grid;grid-template-columns:112px 1fr;grid-template-rows:1fr auto auto;gap:0 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+#l-siap .th,#l-tanya .th{grid-row:1/4}
+#l-siap h3,#l-tanya h3{font-size:20px;font-weight:800;line-height:1.2;margin-top:4px}
+#l-siap .dl{justify-content:center;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none}
+#l-siap .dl:hover{background:#1b4590}
+#l-siap .links{display:grid;margin-bottom:8px;grid-template-columns:1fr auto;align-items:center;column-gap:16px}
+
+#l-tunggu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));column-gap:40px;border-top:1px solid var(--line)}
+#l-tunggu li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px;padding-block:10px;border-bottom:1px solid var(--line)}
+#l-tunggu .th{display:none}#l-tunggu .set{grid-column:2;grid-row:1/3}#l-tunggu .links{grid-column:1}
+
+#l-sudah{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:28px 16px}
+#l-sudah li{display:grid;grid-template-rows:auto 1fr auto auto;gap:0}
+#l-sudah .th{margin-bottom:10px}
+#l-sudah .set .btn{font-size:15px}
+#more{margin-top:24px}
+
+#snack{position:fixed;z-index:5;inset:auto 16px max(16px,env(safe-area-inset-bottom));width:fit-content;max-width:min(560px,100% - 32px);margin-inline:auto;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;border-radius:10px;background:var(--ink);color:var(--bg);box-shadow:0 6px 24px #0005}
+#snack p{flex:1;margin-right:8px;overflow-wrap:anywhere;line-height:1.3;padding-block:6px}
+#snack button{flex:none;border:0;background:none;color:inherit;font-weight:800;padding:0 12px;text-decoration:underline;text-underline-offset:3px}
+#snack button:hover{background:#8883}
+
+@media(min-width:860px){
+.now.dua{grid-template-columns:1fr minmax(0,460px)}
+.tools{position:sticky;top:0;z-index:2}.tools{box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+.now:not(.dua) #stats{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:560px){
+#fk{flex:1 1 100%}#fk button{flex:1 1 auto;padding:0 8px}
+#l-sudah{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+#l-sudah li{grid-template-columns:64px 1fr auto;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}
+#l-sudah .th{grid-row:1/3;margin:0;font-size:11px}#l-sudah .info{grid-column:2/4;align-self:end}
+#l-sudah .links{grid-column:2;gap:0 10px;font-size:14px}#l-sudah .set{grid-column:3}
+}
+@media(max-width:359px){#l-siap li,#l-tanya li{grid-template-columns:84px 1fr;column-gap:12px}#l-siap .links{grid-template-columns:1fr}#fk button{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn,#stats button{transition:background-color .15s,border-color .15s}#bar i{transition:flex-grow .3s}}
 </style></head><body>
-<header>
-<h1>Daftar video XMPE</h1>
-<p id="count" role="status">Memuat daftar video…</p>
-<div class="sync"><button id="sync">Cocokkan dengan Drive</button><p id="sm" role="status"></p></div>
+<header><div class="wrap">
+<div class="top"><h1>Daftar video XMPE</h1><button class="btn" id="sync">Cocokkan dengan Drive</button><p id="sm" role="status"></p></div>
 <section id="setup" hidden aria-label="Sambungkan Google Drive">
 <h2>Sambungkan Google Drive, cukup sekali</h2>
 <ol>
-<li><button id="copy">Salin kode</button> <span id="cs" role="status"></span><textarea id="kode" readonly hidden aria-label="Kode skrip"></textarea></li>
+<li><button class="btn" id="copy">Salin kode</button> <span id="cs" role="status"></span><textarea id="kode" readonly hidden aria-label="Kode skrip"></textarea></li>
 <li>Buka <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">Google Apps Script</a> dengan akun Google yang punya folder videonya. Hapus isi editornya, tempel kode, lalu simpan.</li>
 <li>Di baris atas editor pilih fungsi <b>izinkan</b>, klik <b>Run</b> (Jalankan), lalu izinkan aksesnya.</li>
 <li>Klik <b>Deploy</b>, <b>New deployment</b>, pilih jenis <b>Web app</b>. Isi Execute as: <b>Me</b>, Who has access: <b>Anyone</b>. Klik <b>Deploy</b>.</li>
@@ -75,45 +137,70 @@ main li small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
 </ol>
 <p>Jangan bagikan link Web app itu: siapa pun yang punya bisa mengubah status video.</p>
 </section>
-<section id="ask" aria-label="Pertanyaan">
-<div id="qa" hidden><a id="pic" class="th"></a>
-<p id="cat"></p><h2 id="ttl"></h2><p id="meta"></p>
-<div class="big"><button id="yes">Sudah diupload</button><button id="no">Belum</button></div>
-</div>
-<div id="done"><h2 id="dt">Sebentar…</h2><p id="dp"></p></div>
-<div class="row"><a class="text" id="see" target="_blank" rel="noopener" hidden>Lihat foldernya dulu</a><button class="text" id="skip" hidden>Lewati</button><button class="text" id="undo" disabled>Batalkan jawaban terakhir</button></div>
+</div></header>
+<main class="wrap">
+<div class="now" id="now">
+<section aria-labelledby="head">
+<h2 id="head" role="status">Memuat daftar video…</h2>
+<p id="sub"></p>
+<button class="btn main" id="ulang" hidden style="margin-top:16px">Muat ulang halaman</button>
+<div id="ring" hidden><div id="bar" aria-hidden="true"></div><div id="stats" role="group" aria-label="Saring status"></div></div>
 </section>
-</header>
-<main>
-<div class="chips" id="fs" role="group" aria-label="Saring status"></div>
-<div class="chips" id="fk" role="group" aria-label="Saring jenis"></div>
+<section id="ask" aria-label="Pertanyaan" hidden>
+<div id="qa"><a id="pic" class="th"></a><div>
+<p id="cat"></p><h2 id="ttl"></h2><p id="meta"></p></div></div>
+<div class="big" id="big"><button id="yes">Sudah diupload</button><button id="no">Belum</button></div>
+<div class="row"><a class="text" id="see" target="_blank" rel="noopener">Lihat foldernya dulu</a><button class="text" id="skip">Lewati</button></div>
+</section>
+</div>
+<div id="isi" hidden>
+<div class="tools" id="tools">
 <input id="q" type="search" placeholder="Cari judul video" aria-label="Cari judul video">
+<div id="fk" role="group" aria-label="Saring jenis"></div>
+<button class="btn" id="reset" hidden>Hapus saringan</button>
+</div>
 <p id="msg" role="alert"></p>
-<section id="s-edukasi"><h3>Edukasi</h3><ul id="edukasi"></ul></section>
-<section id="s-hometour"><h3>Home tour dan beauty</h3><ul id="hometour"></ul></section>
-<p id="none" hidden>Tidak ada video di pilihan ini.</p>
+<section class="grp" id="s-siap" aria-labelledby="h-siap"><h2 id="h-siap"></h2><p>Videonya sudah ada di Drive, tinggal diupload.</p><ul id="l-siap"></ul></section>
+<section class="grp" id="s-tanya" aria-labelledby="h-tanya"><h2 id="h-tanya"></h2><p>Belum ketahuan sudah diupload atau belum.</p><ul id="l-tanya"></ul></section>
+<section class="grp" id="s-tunggu" aria-labelledby="h-tunggu"><h2 id="h-tunggu"></h2><p>Foldernya sudah ada di Drive, tapi masih kosong.</p><ul id="l-tunggu"></ul></section>
+<section class="grp" id="s-sudah" aria-labelledby="h-sudah"><h2 id="h-sudah"></h2><ul id="l-sudah"></ul><button class="btn" id="more"></button></section>
+<p id="none" role="status" hidden>Tidak ada video yang cocok dengan saringan ini.</p>
+</div>
 </main>
+<div id="snack" hidden><p id="st" role="status"></p><button id="undo">Batalkan</button><button id="tutup">Tutup</button></div>
 <script>
 {
 const $=i=>document.getElementById(i),KAT={edukasi:'Edukasi',hometour:'Home tour dan beauty'};
-const FS={semua:'Semua',belum:'Belum diupload',sudah:'Sudah diupload',tanya:'Belum dijawab'},FK={semua:'Semua jenis',edukasi:'Edukasi',hometour:'Home tour dan beauty'};
-let syncing=false,items=[],fs='semua',fk='semua',loaded=false;
+const GRUP={siap:'Siap diupload',tanya:'Belum dijawab',tunggu:'Menunggu video',sudah:'Sudah diupload'},FK={semua:'Semua',edukasi:'Edukasi',hometour:'Home tour'};
+const AWAL=12;
+let syncing=false,items=[],fs='',fk='semua',loaded=false,lengkap=false,snackT;
 const rows=new Map(),skipped=new Set(),undo=[],busy=new Set();
 const st=v=>v.status==='sudah'||v.status==='belum'?v.status:'tanya';
+const grup=v=>st(v)==='belum'?(v.kosong?'tunggu':'siap'):st(v);
 const okId=s=>/^[\w-]+$/.test(s||'');
 const fold=v=>v.kosong?v.driveId:v.folderId;
 const view=v=>okId(fold(v))?'https://drive.google.com/drive/folders/'+fold(v):okId(v.driveId)?'https://drive.google.com/file/d/'+v.driveId+'/view':'';
 const date=s=>{const[a,b,c]=String(s||'').split('-').map(Number);return a?new Date(a,b-1,c).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):''};
-const meta=v=>v.kosong?'Videonya belum ada di folder Drive':[date(v.tanggal),v.mb?v.mb+' MB':'',v.catatan||''].filter(Boolean).join(' · ');
+const meta=v=>v.kosong?'Videonya belum ada di folder Drive':[date(v.tanggal),v.mb?v.mb+'\u00a0MB':'',v.catatan||''].filter(Boolean).join(' · ');
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 async function save(v,status,isUndo){
   if(busy.has(v.id))return;
   busy.add(v.id);const old=v.status??'';v.status=status;$('msg').textContent='';
   if(!isUndo)undo.push([v.id,old]);
+  const f=document.activeElement;
   draw();
+  snack(isUndo?'Dibatalkan: '+v.judul:'Ditandai '+(status==='sudah'?'sudah':'belum')+' diupload: '+v.judul);
+  // Kartu pindah kelompok saat statusnya berubah, jadi fokus keyboard dipindah ke tombol Batalkan.
+  if(f&&f!==document.body&&(document.activeElement!==f||!f.offsetParent))($('undo').hidden?$('tutup'):$('undo')).focus({preventScroll:true});
   try{await simpanStatus(v.id,status)}
-  catch(e){v.status=old;if(!isUndo){const i=undo.findLastIndex(u=>u[0]===v.id);if(i>=0)undo.splice(i,1)}$('msg').textContent='Jawaban untuk "'+v.judul+'" belum tersimpan. Cek internet, lalu coba lagi.'}
+  catch(e){v.status=old;if(!isUndo){const i=undo.findLastIndex(u=>u[0]===v.id);if(i>=0)undo.splice(i,1)}snack('"'+v.judul+'" belum tersimpan. Cek internet, lalu coba lagi.')}
   busy.delete(v.id);draw();
+}
+function snack(t){
+  $('st').textContent=t;$('undo').hidden=!undo.length;$('snack').hidden=false;
+  clearTimeout(snackT);
+  const tutup=()=>{if($('snack').matches(':hover,:focus-within'))snackT=setTimeout(tutup,3000);else $('snack').hidden=true};
+  snackT=setTimeout(tutup,10000);
 }
 function gambar(a,v){
   a.replaceChildren();a.removeAttribute('href');
@@ -126,45 +213,63 @@ function gambar(a,v){
 }
 const kunci=v=>v.driveId+(v.kosong?'|kosong':'|'+(v.folderId||''));
 function row(v){
-  const li=el('li'),g=el('a','th'),a=el('div'),t=el('b'),m=el('small');a.append(t,m);gambar(g,v);
+  const li=el('li'),g=el('a','th'),a=el('div','info'),t=el('h3'),m=el('small');a.append(t,m);gambar(g,v);
   const l=el('div','links');
-  const mk=(x,h)=>{const n=el('a','text',x);n.href=h;n.target='_blank';n.rel='noopener';l.append(n)};
+  const mk=(x,h,c)=>{const n=el('a','text '+(c||''),x);n.href=h;n.target='_blank';n.rel='noopener';n.setAttribute('aria-label',x+', '+v.judul);l.append(n)};
   const u=view(v);
-  if(u){mk(okId(fold(v))?'Lihat folder':'Lihat',u);if(!v.kosong)mk('Download','https://drive.google.com/uc?export=download&id='+v.driveId)}
-  const s=el('div','seg');s.setAttribute('role','group');s.setAttribute('aria-label','Status '+v.judul);
-  const y=el('button','y','Sudah'),n=el('button','n','Belum');s.append(y,n);
-  y.onclick=()=>{const c=items.find(i=>i.id===v.id);if(c)save(c,st(c)==='sudah'?'':'sudah')};
-  n.onclick=()=>{const c=items.find(i=>i.id===v.id);if(c)save(c,st(c)==='belum'?'':'belum')};
+  if(u){if(!v.kosong)mk('Download','https://drive.google.com/uc?export=download&id='+v.driveId,'dl');mk(okId(fold(v))?'Lihat folder':'Lihat',u)}
+  const s=el('div','set'),y=el('button','btn'),n=el('button','btn');s.append(y,n);
+  const ubah=x=>()=>{const c=items.find(i=>i.id===v.id);if(c)save(c,x)};
+  y.onclick=ubah('sudah');n.onclick=ubah('belum');
   li.append(g,a,l,s);return{li,t,m,y,n,k:kunci(v)};
 }
 function draw(){
   if(!loaded)return;
-  const c={sudah:0,belum:0,tanya:0};items.forEach(v=>c[st(v)]++);
-  $('count').textContent=c.sudah+' sudah diupload, '+c.belum+' belum, '+c.tanya+' belum dijawab';
+  const c={sudah:0,siap:0,tunggu:0,tanya:0};items.forEach(v=>c[grup(v)]++);
+  $('head').textContent=!items.length?'Daftarnya masih kosong':c.siap?c.siap+' video siap diupload':c.tanya?c.tanya+' video belum dijawab':c.tunggu?'Tidak ada yang perlu diupload':'Semua video sudah diupload';
+  $('sub').textContent=items.length?c.sudah+' dari '+items.length+' sudah diupload.':'Isi folder Drive, lalu cocokkan dengan tombol di atas.';
+  $('ring').hidden=$('isi').hidden=!items.length;
+  for(const g of ['sudah','siap','tunggu','tanya']){
+    bar[g].hidden=!c[g];bar[g].style.flexGrow=c[g];
+    stat[g].querySelector('b').textContent=c[g];stat[g].setAttribute('aria-pressed',fs===g);stat[g].disabled=!c[g]&&fs!==g;
+  }
   const open=items.filter(v=>st(v)==='tanya'),cur=open.find(v=>!skipped.has(v.id));
-  $('qa').hidden=!cur;$('done').hidden=!!cur;$('skip').hidden=!cur&&!open.length;$('see').hidden=!cur||!view(cur);
+  $('ask').hidden=!open.length;$('now').classList.toggle('dua',!!open.length);
+  $('pic').hidden=$('big').hidden=!cur;$('see').hidden=!cur||!view(cur);$('qa').style.display=cur?'':'block';
   $('skip').textContent=cur?'Lewati':'Tanya lagi yang dilewati';
-  $('undo').disabled=!undo.length;
-  if(cur){if($('pic').dataset.k!==kunci(cur)){$('pic').dataset.k=kunci(cur);gambar($('pic'),cur)}$('cat').textContent=KAT[cur.kategori]+', sisa '+open.length+' pertanyaan';$('ttl').textContent=cur.judul;$('meta').textContent=meta(cur);$('see').href=view(cur);$('see').textContent=okId(fold(cur))?'Lihat foldernya dulu':'Lihat videonya dulu'}
-  else if(!items.length){$('dt').textContent='Daftarnya masih kosong';$('dp').textContent='Klik Cocokkan dengan Drive.'}
-  else if(open.length){$('dt').textContent=open.length+' video kamu lewati';$('dp').textContent='Bisa dijawab kapan saja.'}
-  else{$('dt').textContent='Semua sudah dijawab';const k=items.filter(v=>st(v)==='belum'&&v.kosong).length;$('dp').textContent=c.belum?(c.belum-k)+' video siap diupload'+(k?', '+k+' folder masih menunggu videonya':'')+'. Pilih "Belum diupload" di bawah.':'Semua video sudah diupload.'}
-  const q=$('q').value.trim().toLowerCase();let total=0;
-  for(const k in KAT){let n=0;
-    items.filter(v=>v.kategori===k).forEach((v,i)=>{
+  if(cur){if($('pic').dataset.k!==kunci(cur)){$('pic').dataset.k=kunci(cur);gambar($('pic'),cur)}$('cat').textContent='Sudah diupload belum? Sisa '+open.length;$('ttl').textContent=cur.judul;$('meta').textContent=KAT[cur.kategori]+' · '+meta(cur);$('see').href=view(cur);$('see').textContent=okId(fold(cur))?'Lihat foldernya dulu':'Lihat videonya dulu'}
+  else if(open.length){$('cat').textContent='';$('ttl').textContent=open.length+' video kamu lewati';$('meta').textContent='Bisa dijawab kapan saja.'}
+  const q=$('q').value.trim().toLowerCase(),saring=!!(fs||q||fk!=='semua');let total=0;
+  for(const g in GRUP){
+    const ul=$('l-'+g);let n=0;
+    items.filter(v=>grup(v)===g).forEach((v,i)=>{
       let r=rows.get(v.id);if(r&&r.k!==kunci(v)){r.li.remove();r=null}if(!r)rows.set(v.id,r=row(v));
-      if($(k).children[i]!==r.li)$(k).insertBefore(r.li,$(k).children[i]||null);
-      r.t.textContent=v.judul;r.m.textContent=v.kosong?'':meta(v);
-      r.y.setAttribute('aria-pressed',st(v)==='sudah');r.n.setAttribute('aria-pressed',st(v)==='belum');
-      const show=(fs==='semua'||st(v)===fs)&&(fk==='semua'||fk===k)&&(!q||String(v.judul).toLowerCase().includes(q));
-      r.li.hidden=!show;if(show)n++;
+      if(ul.children[i]!==r.li)ul.insertBefore(r.li,ul.children[i]||null);
+      r.t.textContent=v.judul;r.m.textContent=[FK[v.kategori],g==='tunggu'||v.kosong?'':meta(v)].filter(Boolean).join(' · ');
+      r.y.hidden=g==='sudah';r.n.hidden=g==='siap'||g==='tunggu';
+      r.y.textContent=g==='tanya'?'Sudah':'Tandai sudah';r.n.textContent=g==='tanya'?'Belum':'Tandai belum';
+      for(const b of[r.y,r.n])b.setAttribute('aria-label',b.textContent+' diupload, '+v.judul);
+      const cocok=(!fs||fs===g)&&(fk==='semua'||fk===v.kategori)&&(!q||String(v.judul).toLowerCase().includes(q));
+      if(cocok)n++;
+      r.li.hidden=!cocok||(g==='sudah'&&!saring&&!lengkap&&n>AWAL);
     });
-    $('s-'+k).hidden=!n;total+=n}
-  $('none').hidden=!!total||!items.length;
-  for(const b of $('fs').children){const k=b.dataset.k;b.textContent=FS[k]+' ('+(k==='semua'?items.length:c[k])+')';b.setAttribute('aria-pressed',k===fs)}
+    $('h-'+g).textContent=GRUP[g]+' ('+n+')';$('s-'+g).hidden=!n||(g==='tanya'&&!saring);total+=n;
+    if(g==='sudah'){$('more').hidden=saring||n<=AWAL;$('more').textContent=lengkap?'Tampilkan '+AWAL+' terbaru saja':'Tampilkan semua '+n+' video'}
+  }
+  $('none').hidden=!!total;$('reset').hidden=!saring;
   for(const b of $('fk').children)b.setAttribute('aria-pressed',b.dataset.k===fk);
 }
-for(const[id,o,set]of[['fs',FS,k=>fs=k],['fk',FK,k=>fk=k]])for(const k in o){const b=el('button','',o[k]);b.dataset.k=k;b.setAttribute('aria-pressed',k==='semua');b.onclick=()=>{set(k);draw()};$(id).append(b)}
+const bar={},stat={};
+for(const g of ['sudah','siap','tunggu','tanya']){
+  $('bar').append(bar[g]=el('i',g));
+  const b=stat[g]=el('button',g);b.append(el('b'),el('span','',GRUP[g]));
+  b.onclick=()=>{fs=fs===g?'':g;draw();if(fs)$('tools').scrollIntoView()};$('stats').append(b);
+}
+for(const k in FK){const b=el('button','',FK[k]);b.dataset.k=k;b.onclick=()=>{fk=k;draw()};$('fk').append(b)}
+$('reset').onclick=()=>{fs='';fk='semua';$('q').value='';draw();$('q').focus({preventScroll:true})};
+$('more').onclick=()=>{lengkap=!lengkap;draw();if(!lengkap)$('s-sudah').scrollIntoView()};
+$('ulang').onclick=()=>location.reload();
+$('tutup').onclick=()=>{$('snack').hidden=true};
 const cur=()=>items.find(v=>st(v)==='tanya'&&!skipped.has(v.id));
 $('yes').onclick=()=>{const v=cur();if(v)save(v,'sudah')};
 $('no').onclick=()=>{const v=cur();if(v)save(v,'belum')};
@@ -175,6 +280,7 @@ $('q').oninput=draw;
 const ambil=k=>{try{return localStorage.getItem(k)}catch(e){return null}},taruh=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 let skrip=null;
 {const m=location.hash.match(/^#hubung-([\w-]{20,})$/);if(m){taruh('xmpe-skrip',m[1]);skrip=m[1];history.replaceState(null,'',location.pathname)}else{const k=ambil('xmpe-skrip');if(okId(k))skrip=k}}
+if(!skrip){$('sync').textContent='Sambungkan Google Drive';$('sync').setAttribute('aria-expanded',false);$('sync').setAttribute('aria-controls','setup')}
 const url=()=>'https://script.google.com/macros/s/'+skrip+'/exec';
 async function panggil(body){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),120000);
@@ -190,12 +296,12 @@ async function simpanStatus(id,status){
 function terima(list){
   const old=new Map(items.map(v=>[v.id,v]));
   items=list.filter(v=>v&&okId(v.id)&&KAT[v.kategori]).map(v=>busy.has(v.id)&&old.has(v.id)?{...v,status:old.get(v.id).status}:{...v})
-    .sort((a,b)=>a.kategori.localeCompare(b.kategori)||!!a.kosong-!!b.kosong||String(b.tanggal).localeCompare(String(a.tanggal))||String(a.judul).localeCompare(String(b.judul)));
+    .sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal))||String(a.judul).localeCompare(String(b.judul)));
   const ids=new Set(items.map(v=>v.id));for(const[k,r]of rows)if(!ids.has(k)){r.li.remove();rows.delete(k)}
   loaded=true;draw();
 }
 async function sync(){
-  if(!skrip){$('setup').hidden=!$('setup').hidden;return}
+  if(!skrip){const s=$('setup');s.hidden=!s.hidden;$('sync').setAttribute('aria-expanded',!s.hidden);return}
   if(syncing||!loaded)return;
   syncing=true;$('sync').disabled=true;$('sync').textContent='Mencocokkan dengan Drive…';$('sm').textContent='';
   try{
@@ -217,7 +323,7 @@ $('copy').onclick=async()=>{
   try{if(!kode)throw 1;await navigator.clipboard.writeText(kode);$('cs').textContent='Kode tersalin'}
   catch(e){$('kode').hidden=false;$('kode').select();$('cs').textContent=kode?'Salin kode di bawah ini':'Kode belum termuat, muat ulang halaman'}
 };
-const fail=()=>{if(loaded)return;$('count').textContent='Daftar belum bisa dimuat';$('dt').textContent='Daftar belum bisa dimuat';$('dp').textContent='Cek internet, lalu muat ulang halaman ini.'};
+const fail=()=>{if(loaded)return;$('head').textContent='Daftar belum bisa dimuat';$('sub').textContent='Cek internet, lalu muat ulang halaman ini.';$('ulang').hidden=false};
 const timer=setTimeout(fail,20000);
 (async()=>{
   try{
@@ -226,7 +332,7 @@ const timer=setTimeout(fail,20000);
       let j=await panggil();
       if(!j.items.length)j=await panggil({a:'awal',items:await awal()});
       terima(j.items);clearTimeout(timer);sync();
-    }else{terima(await awal());clearTimeout(timer);$('sm').textContent='Google Drive belum disambungkan. Status sementara tersimpan di browser ini saja.'}
+    }else{terima(await awal());clearTimeout(timer);$('sm').textContent='Belum tersambung ke Google Drive. Status sementara tersimpan di browser ini saja.'}
   }catch(e){clearTimeout(timer);fail()}
 })();
 }
